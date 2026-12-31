@@ -124,6 +124,14 @@ If `demoUrl` is set, do **not** also paste `:::demo` of the **same** file in the
 :::
 ```
 
+A short silent clip (6–14s, under 1 MB) that plays by itself while on screen: add `loop="true"` and say in `alt` what the clip shows. Without a poster it stays a normal player.
+
+```md
+:::demo{src="/files/uploads/….mp4" poster="/files/uploads/….webp" loop="true" alt="What happens in the clip"}
+One line under the clip.
+:::
+```
+
 ## Blocks (write these yourself — nothing auto-picks)
 
 Fenced code with a language is highlighted. No `:::code`.

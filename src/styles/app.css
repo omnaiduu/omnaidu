@@ -875,6 +875,59 @@
   padding: 10px 8px 4px;
 }
 
+/* :::demo{loop="true"}. The video lies over the poster, so the start shows no gap. */
+.loop-clip-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.loop-clip-stage img,
+.loop-clip-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+/* A 44px target around a small, quiet mark. */
+.loop-clip-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.loop-clip-button svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.loop-clip-button:hover svg {
+  color: var(--ember);
+}
+
+.loop-clip-button:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (scripting: none) {
+  .loop-clip-button {
+    display: none;
+  }
+}
+
 .code-block {
   position: relative;
   margin: 0 0 1.4em;

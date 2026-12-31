@@ -13,7 +13,7 @@
     "db:migrate:remote": "wrangler d1 execute omnaidu-lab --remote --file=./schema.sql",
     "db:seed": "wrangler d1 execute omnaidu-lab --file=./seed.sql --local",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/currency.test.ts src/lib/proof-rows.test.ts src/lib/visits.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/currency.test.ts src/lib/proof-rows.test.ts src/lib/visits.test.ts src/lib/clip.test.ts"
   },
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2",
