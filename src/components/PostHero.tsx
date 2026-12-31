@@ -35,7 +35,7 @@ export function PostHero({
       <DemoPlayer
         src={video}
         poster={poster}
-        caption={caption ?? 'Demo. 30–90s of the thing running.'}
+        caption={caption ?? 'Short film, no sound.'}
         priority={priority}
       />
     )

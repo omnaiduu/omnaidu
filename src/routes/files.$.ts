@@ -29,7 +29,9 @@ export const Route = createFileRoute('/files/$')({
         headers.set('etag', object.httpEtag)
         headers.set('cache-control', 'public, max-age=31536000, immutable')
         headers.set('accept-ranges', 'bytes')
-        const range = object.range
+        // R2 gives a range also for a whole file. Only an asked range is a 206: the Workers Cache takes the Range header
+        // off, wants a 200, and cuts the pieces itself. With a 206 for the whole file Safari does not play a video.
+        const range = ranged ? object.range : undefined
         if (range && 'offset' in range && range.offset !== undefined && range.length !== undefined) {
           headers.set(
             'content-range',
@@ -37,7 +39,7 @@ export const Route = createFileRoute('/files/$')({
           )
         }
 
-        const status = object.range ? 206 : 200
+        const status = range ? 206 : 200
         const response = new Response(object.body as unknown as BodyInit, { status, headers })
         if (!ranged && status === 200) {
           try {

@@ -124,7 +124,7 @@ export function DemoPlayer({
           <button
             type="button"
             className="player-overlay"
-            onClick={play}
+            onClick={togglePlay}
             aria-label="Play demo video"
           >
             <span className="player-play-icon" aria-hidden />
